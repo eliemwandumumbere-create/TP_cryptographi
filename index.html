@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CryptoLab — Chiffrement Symétrique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">CryptoLab</p>
+        <h1>Chiffrement symétrique <span>professionnel</span></h1>
+        <p class="sub">Chiffrez et déchiffrez avec AES (GCM) ou César. Clé utilisateur, interface claire, résultats prêts à copier.</p>
+      </div>
+      <div class="status" id="status">Prêt</div>
+    </header>
+
+    <section class="panel">
+      <div class="row">
+        <div class="field">
+          <label for="algorithm">Algorithme</label>
+          <select id="algorithm">
+            <option value="aes">AES‑GCM (recommandé)</option>
+            <option value="caesar">César</option>
+          </select>
+        </div>
+        <div class="field" id="aes-field">
+          <label for="key">Clé (phrase secrète)</label>
+          <input id="key" type="password" placeholder="Ex: MonSecret#2026" autocomplete="off" />
+        </div>
+        <div class="field" id="caesar-field" hidden>
+          <label for="shift">Décalage César</label>
+          <input id="shift" type="number" min="-25" max="25" value="3" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field full">
+          <label for="input">Texte source</label>
+          <textarea id="input" rows="6" placeholder="Entrez le texte à chiffrer ou déchiffrer..."></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="encrypt">Chiffrer</button>
+        <button class="btn" id="decrypt">Déchiffrer</button>
+        <button class="btn ghost" id="swap">Échanger</button>
+        <button class="btn ghost" id="clear">Effacer</button>
+      </div>
+    </section>
+
+    <section class="panel output">
+      <div class="field full">
+        <label for="output">Résultat</label>
+        <textarea id="output" rows="6" placeholder="Le résultat apparaîtra ici..." readonly></textarea>
+      </div>
+      <div class="actions right">
+        <button class="btn ghost" id="copy">Copier</button>
+      </div>
+      <div class="hint" id="hint">AES retourne un message Base64 (JSON encodé) contenant le sel, l'IV et le texte chiffré.</div>
+    </section>
+
+    <section class="panel info">
+      <h2>Notes de sécurité</h2>
+      <ul>
+        <li>AES‑GCM est authentifié : une clé correcte est nécessaire pour déchiffrer.</li>
+        <li>La clé est dérivée côté navigateur via PBKDF2 (100 000 itérations).</li>
+        <li>Ne partagez jamais votre clé ; tout se fait localement.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
